@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bili Focus Player</title>
+    <link rel="stylesheet" href="start.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="card" aria-labelledby="title">
+        <div class="mark" aria-hidden="true">▶</div>
+        <h1 id="title">Just this video.</h1>
+        <p class="intro">Paste a Bilibili link. Recommendations, comments, and the next-video loop stay outside.</p>
+
+        <form id="focus-form" novalidate>
+          <label for="video-url">Bilibili video link</label>
+          <div class="input-row">
+            <input
+              id="video-url"
+              name="video-url"
+              type="url"
+              inputmode="url"
+              autocomplete="off"
+              placeholder="https://www.bilibili.com/video/BV..."
+              autofocus
+            >
+            <button type="submit">Start focus</button>
+          </div>
+          <p id="error" class="error" role="alert" aria-live="polite"></p>
+        </form>
+
+        <div class="promises" aria-label="Focus mode features">
+          <span>No recommendations</span>
+          <span>Custom speed</span>
+          <span>Manual exit</span>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="start.js"></script>
+  </body>
+</html>

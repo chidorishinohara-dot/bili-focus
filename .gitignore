@@ -1,0 +1,3 @@
+native-host/build/*
+!native-host/build/.gitkeep
+

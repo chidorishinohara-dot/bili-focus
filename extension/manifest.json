@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Bili Focus Player",
+  "description": "A distraction-free Bilibili player with parts and custom playback speed.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "109",
+  "permissions": [
+    "storage",
+    "tabs",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://www.bilibili.com/*",
+    "https://bilibili.com/*",
+    "https://b23.tv/*",
+    "https://api.bilibili.com/*"
+  ],
+  "action": {
+    "default_title": "Open Bili Focus Player"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.bilibili.com/video/*",
+        "https://bilibili.com/video/*"
+      ],
+      "js": [
+        "page-bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.bilibili.com/video/*",
+        "https://bilibili.com/video/*"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

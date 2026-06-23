@@ -1,0 +1,158 @@
+:root {
+  color-scheme: light;
+  font-family: Georgia, "Times New Roman", serif;
+  background: #f4efe7;
+  color: #2f2924;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 520px;
+  min-height: 100vh;
+  background: #f4efe7;
+}
+
+.shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+}
+
+.card {
+  width: min(760px, 100%);
+  padding: 54px;
+  border: 1px solid #ded3c5;
+  border-radius: 24px;
+  background: #fbf8f3;
+  box-shadow: 0 28px 80px rgba(74, 59, 45, 0.12);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  color: #fff8ef;
+  background: #c8785c;
+  font-size: 20px;
+  box-shadow: 0 10px 30px rgba(176, 98, 70, 0.2);
+}
+
+.eyebrow {
+  margin: 32px 0 12px;
+  color: #9a8776;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(38px, 7vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.intro {
+  max-width: 520px;
+  margin: 22px 0 38px;
+  color: #76685c;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  color: #5f5146;
+  font-size: 14px;
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+
+input,
+button {
+  min-height: 52px;
+  border-radius: 14px;
+  font: inherit;
+}
+
+input {
+  width: 100%;
+  padding: 0 16px;
+  border: 1px solid #d6c9ba;
+  outline: none;
+  color: #2f2924;
+  background: #fffdf9;
+}
+
+input:focus {
+  border-color: #c8785c;
+  box-shadow: 0 0 0 3px rgba(200, 120, 92, 0.13);
+}
+
+button {
+  padding: 0 24px;
+  border: 0;
+  cursor: pointer;
+  color: #fff9f1;
+  background: #b96f55;
+  font-weight: 700;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.error {
+  min-height: 22px;
+  margin: 10px 0 0;
+  color: #9c3f35;
+  font-size: 13px;
+}
+
+.promises {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.promises span {
+  padding: 7px 11px;
+  border: 1px solid #ded3c5;
+  border-radius: 999px;
+  color: #8a7868;
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  body {
+    min-width: 320px;
+  }
+
+  .shell {
+    padding: 16px;
+  }
+
+  .card {
+    padding: 32px 24px;
+  }
+
+  .input-row {
+    grid-template-columns: 1fr;
+  }
+}

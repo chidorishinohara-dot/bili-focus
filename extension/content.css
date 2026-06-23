@@ -1,0 +1,399 @@
+html.bili-focus-active,
+html.bili-focus-active body {
+  overflow: hidden !important;
+  background: #000 !important;
+}
+
+html.bili-focus-active body > * {
+  visibility: hidden !important;
+}
+
+html.bili-focus-active #bilibili-player,
+html.bili-focus-active #bilibili-player *,
+html.bili-focus-active .bpx-player-container,
+html.bili-focus-active .bpx-player-container *,
+html.bili-focus-active #bili-focus-root,
+html.bili-focus-active #bili-focus-root * {
+  visibility: visible !important;
+}
+
+html.bili-focus-active #bilibili-player,
+html.bili-focus-active .bpx-player-container {
+  position: fixed !important;
+  inset: 64px 0 !important;
+  z-index: 2147483000 !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  background: #000 !important;
+}
+
+html.bili-focus-active .bpx-player-video-area,
+html.bili-focus-active .bpx-player-video-wrap {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+html.bili-focus-active video {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  background: #000 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+html.bili-focus-active .bpx-player-dm-wrap,
+html.bili-focus-active .bpx-player-dm-input,
+html.bili-focus-active .bpx-player-dm-setting,
+html.bili-focus-active .bpx-player-sending-area,
+html.bili-focus-active .bpx-player-sending-bar,
+html.bili-focus-active .bpx-player-video-inputbar,
+html.bili-focus-active .bpx-player-video-inputbar-wrap,
+html.bili-focus-active .bpx-player-video-info,
+html.bili-focus-active .bpx-player-ending-wrap,
+html.bili-focus-active .bpx-player-ending-related,
+html.bili-focus-active .bpx-player-ctrl-dm,
+html.bili-focus-active [class*="dm-input"],
+html.bili-focus-active [class*="dmInput"],
+html.bili-focus-active [class*="sendbar"],
+html.bili-focus-active [class*="sending-bar"],
+html.bili-focus-active [class*="sending-area"],
+html.bili-focus-active [class*="danmaku"],
+html.bili-focus-active [class*="recommend"],
+html.bili-focus-active .bpx-player-control-bottom-left,
+html.bili-focus-active .bpx-player-control-bottom-right,
+html.bili-focus-active .bpx-player-control-bottom-center,
+html.bili-focus-active .bpx-player-control-mask,
+html.bili-focus-active [class*="control-bottom"] {
+  display: none !important;
+}
+
+#bili-focus-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483640;
+  pointer-events: none;
+  color: #f7f7f7;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+#bili-focus-root * {
+  box-sizing: border-box;
+}
+
+.bf-topbar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 22px;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(-8px);
+  background: #000;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.bf-topbar.bf-visible,
+.bf-topbar:focus-within,
+.bf-topbar:hover {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bf-title {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: #f5f5f5;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bf-speed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e3e3e3;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.bf-speed input {
+  width: 72px;
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid #606060;
+  border-radius: 6px;
+  outline: none;
+  color: #fff;
+  background: #161616;
+  font: inherit;
+}
+
+.bf-speed input:focus {
+  border-color: #fff;
+}
+
+.bf-exit,
+.bf-parts-close {
+  height: 34px;
+  padding: 0 13px;
+  border: 1px solid #606060;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #fff;
+  background: #161616;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bf-exit:hover,
+.bf-parts-close:hover {
+  border-color: #fff;
+  background: #292929;
+}
+
+.bf-parts {
+  position: absolute;
+  top: 76px;
+  right: 0;
+  bottom: 76px;
+  width: min(340px, calc(100vw - 36px));
+  overflow: auto;
+  padding: 14px;
+  pointer-events: auto;
+  border: 1px solid #484848;
+  border-radius: 10px;
+  opacity: 0;
+  visibility: visible;
+  background: rgba(10, 10, 10, 0.97);
+  box-shadow: -18px 24px 60px rgba(0, 0, 0, 0.44);
+  transform: translateX(calc(100% - 6px));
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.bf-parts:hover,
+.bf-parts:focus-within {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.bf-parts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 2px 2px 14px;
+  color: #fff;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.bf-parts-heading {
+  display: none;
+}
+
+.bf-part {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 9px;
+  align-items: start;
+  margin-bottom: 7px;
+  padding: 11px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  color: #ddd;
+  background: #181818;
+}
+
+.bf-part:hover {
+  background: #272727;
+}
+
+.bf-part[aria-current="true"] {
+  border-color: #fff;
+  color: #fff;
+  background: #303030;
+}
+
+.bf-part-number {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.bf-part-title {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+}
+
+.bf-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  max-width: 520px;
+  padding: 11px 16px;
+  border: 1px solid #555;
+  border-radius: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+  color: #fff;
+  background: rgba(12, 12, 12, 0.96);
+  transition: 160ms ease;
+}
+
+.bf-toast.bf-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.bf-escape {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  pointer-events: auto;
+  background: rgba(3, 4, 6, 0.8);
+}
+
+.bf-escape.bf-show {
+  display: grid;
+}
+
+.bf-escape-card {
+  width: min(360px, 80vw);
+  padding: 24px;
+  border: 1px solid #555;
+  border-radius: 18px;
+  text-align: center;
+  background: #111;
+}
+
+.bf-escape-track {
+  height: 6px;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #444;
+}
+
+.bf-escape-fill {
+  width: 0;
+  height: 100%;
+  background: #fff;
+}
+
+.bf-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 0 22px;
+  pointer-events: auto;
+  background: #000;
+}
+
+.bf-progress input {
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+  appearance: none;
+  background: linear-gradient(
+    to right,
+    #fff 0%,
+    #fff 0%,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+}
+
+.bf-progress-meta {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: max-content;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.bf-progress-meta span + span::before {
+  content: "·";
+  margin-right: 13px;
+  color: #777;
+}
+
+.bf-progress input::-webkit-slider-runnable-track {
+  height: 4px;
+  background: transparent;
+}
+
+.bf-progress input::-webkit-slider-thumb {
+  width: 10px;
+  height: 10px;
+  margin-top: -3px;
+  border: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.16);
+}
+
+@media (max-width: 800px) {
+  .bf-parts {
+    right: 0;
+    width: min(340px, calc(100vw - 20px));
+  }
+
+  .bf-title {
+    display: none;
+  }
+
+  .bf-progress {
+    gap: 12px;
+    padding: 0 12px;
+  }
+
+  .bf-progress-meta {
+    gap: 7px;
+    font-size: 11px;
+  }
+
+  .bf-progress-meta span + span::before {
+    margin-right: 7px;
+  }
+}
